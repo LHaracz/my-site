@@ -45,10 +45,10 @@ export default async function ReasoningPage() {
         Lane 2 · live decision service
       </p>
       <h1 className="mt-3 text-4xl font-bold">My Reasoning &amp; Uncertainty Service</h1>
-      {/* TODO(yours): one sentence, your words, on what this service does. */}
       <p className="mt-4 max-w-prose text-muted">
-        Below is the most recent problem my API solved, for each of the three problem types it
-        speaks. Every number on this page comes from the same live data my API answered with.
+      This service automatically answers three kinds of reasoning problems: logic checks,
+      base-rate updates, and simple bets. Below is the latest one of each, straight from the
+      same live data the API answered with.
       </p>
 
       {/* ── Latest syllogism audit ─────────────────────────────────────── */}
@@ -73,13 +73,8 @@ export default async function ReasoningPage() {
                 <span className="text-muted"> ({syllogism.answer.fallacy})</span>
               )}
             </p>
-            {/* TODO(yours): rewrite this explanation so it sounds like you (Station 2.1). */}
             <p className="mt-2 max-w-prose text-sm text-muted">
-              How the service decided: it ignores the story and reads only the shape of
-              the argument. The rule promises that the if-part brings the then-part, so
-              only two observations prove anything: the if-part being true, or the
-              then-part being false. Every other shape proves nothing, no matter how
-              believable the story feels.
+              {`The service ignores how convincing the story sounds and only checks the shape of the argument. A rule like "if we cut the price, sales rise" only proves something when you see the price was cut, or see that sales didn't rise. Seeing sales rise doesn't prove the price was cut, because plenty of other things can drive sales.`}
             </p>
           </div>
         ) : (
@@ -107,8 +102,9 @@ export default async function ReasoningPage() {
                 {Number(plausibility.answer.posterior).toFixed(3)}
               </strong>
             </p>
-            {/* TODO(yours): one sentence a manager could read, e.g. what this
-                posterior means for the flagged case (Station 2.3). */}
+            <p className="mt-2 max-w-prose text-sm text-muted">
+              {`In plain terms: if a case gets flagged, there's about a ${(Number(plausibility.answer.posterior) * 100).toFixed(0)}% chance it's actually real. When the thing you're looking for is rare, most flags are false alarms, so a flag is a reason to look closer, not proof.`}
+            </p>
           </div>
         ) : (
           <p className="mt-3 text-muted">No plausibility probe yet.</p>
@@ -139,8 +135,9 @@ export default async function ReasoningPage() {
                 {Number(bernoulli.answer.probabilityStatement).toFixed(2)}
               </span>
             </p>
-            {/* TODO(yours): one sentence on what the expected payoff does and
-                does not promise (Station 2.4). */}
+            <p className="mt-2 max-w-prose text-sm text-muted">
+              {`The expected payoff is what this averages out to over many tries, not what any single try will earn. Each individual outcome is either ${Number(bernoulli.problem.payoffs?.onSuccess)} or ${Number(bernoulli.problem.payoffs?.onFailure)}, never the average itself.`}
+            </p>
           </div>
         ) : (
           <p className="mt-3 text-muted">No Bernoulli probe yet.</p>
