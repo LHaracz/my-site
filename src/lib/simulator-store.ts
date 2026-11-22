@@ -7,11 +7,20 @@ import { createClient } from "@supabase/supabase-js";
  * Uses the same NEXT_PUBLIC_SUPABASE_* env vars as the guestbook.
  */
 
-export interface CandidateResult {
+/** What the simulation found for one candidate stake (the shape CandidateOutcomes expects). */
+export interface CandidateSummary {
   fraction: number;
+  p5: number;
+  p25: number;
   median: number;
-  mean: number;
+  p75: number;
+  p95: number;
   probLoss: number;
+}
+
+/** Same as CandidateSummary, plus the mean (kept for reference). */
+export interface CandidateResult extends CandidateSummary {
+  mean: number;
 }
 
 export interface SimAnswer {

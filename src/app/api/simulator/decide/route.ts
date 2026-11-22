@@ -54,7 +54,19 @@ function simulateStake(
     sum += v;
   }
 
-  return { fraction: f, median, mean: sum / N_INVESTORS, probLoss: below / N_INVESTORS };
+  // Percentiles for the chart (finals is already sorted)
+  const q = (p: number) => finals[Math.floor(p * (N_INVESTORS - 1))];
+
+  return {
+    fraction: f,
+    p5: q(0.05),
+    p25: q(0.25),
+    median,
+    p75: q(0.75),
+    p95: q(0.95),
+    mean: sum / N_INVESTORS,
+    probLoss: below / N_INVESTORS,
+  };
 }
 
 export async function POST(req: Request) {
