@@ -36,7 +36,7 @@ export const profile = {
 
   /** One decision you're proud of, in a sentence. */
   decisionImProudOf:
-  "I started two businesses while still in school. Running real operations taught me more than any case study.",
+  "I started two businesses while still in school. Running two businesses operations taught me how to build systems that support operations.",
   /**
    * Your photo. Replace public/photo.svg with a real photo of you
    * (e.g. put photo.jpg in the public/ folder and change this to "/photo.jpg").
@@ -52,13 +52,13 @@ export const profile = {
   rosterVisibility: "class" as "class" | "professor-only",
 
   /** A one-line tagline for your home page. Make it yours. */
-  tagline: "Operations and analytics for small businesses.",
+  tagline: "Operations and Systems",
 
   /**
    * A short bio for your home page: two or three sentences, written like
    * a person, not a resume. What are you studying? What do you care about?
    */
-  bio: "I'm a graduate student in Business Analytics and Information Management at the University of Delaware, where I also earned degrees in Operations Management, Business Analytics, and Management Information Systems. I run operations for BotanIQals, a natural oral care company, and co-founded MiniLeaf, a microgreens business. I built the software that runs our production, inventory, and shipping. In this course I'm building tools that help me make better decisions for both businesses.",
+  bio: "I'm a graduate student in Business Analytics and Information Management at the University of Delaware, where I also earned degrees in Operations Management, Business Analytics, and Management Information Systems. I run operations for BotanIQals, a natural oral care company, and MiniLeaf, a microgreens business. I built software that runs our day to day operations, and keeps records necessary for compliance.",
 
   /**
    * Your GitHub repo URL. The course platform reads this from /api/health to
